@@ -162,7 +162,7 @@ export ANTHROPIC_API_KEY=""
 export ANTHROPIC_BASE_URL=http://localhost:11434
 ```
 
-That is the path used by `/home/home/p/g/n/claude_agent_sdk/examples/run_all.sh`
+That is the path used by `examples/run_all.sh`
 when you set `CLAUDE_EXAMPLES_BACKEND=ollama`.
 
 Environment-driven backend selection is standalone direct-use behavior.
