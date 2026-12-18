@@ -80,18 +80,18 @@ defmodule EmailAgent.Application do
 
     children = [{EmailAgent.Storage, storage_opts} | children]
 
-    # Optionally start IMAP connection if configured
-    children =
+    if get_config(:storage_only, false) do
+      children
+    else
       case build_imap_config() do
         {:ok, imap_config} ->
-          [{EmailAgent.IMAP.Connection, imap_config} | children]
+          children ++ [{EmailAgent.IMAP.Connection, imap_config}]
 
         {:error, _reason} ->
           Logger.warning("IMAP not configured - running in storage-only mode")
           children
       end
-
-    Enum.reverse(children)
+    end
   end
 
   defp build_imap_config do
