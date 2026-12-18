@@ -57,6 +57,7 @@ defmodule EmailAgent.MixProject do
       {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4.9", only: [:dev, :test], runtime: false},
       {:mox, "~> 1.3.2", only: :test},
+      {:castore, "~> 1.0.22", only: :test},
       {:excoveralls, "~> 0.18.5", only: :test}
     ]
   end
