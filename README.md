@@ -4,7 +4,7 @@
 
 # Claude Agent SDK for Elixir
 
-Current version **0.21.2**.
+Current version **0.21.3**.
 
 <p align="center">
   <a href="https://github.com/nshkrdotcom/claude_agent_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fclaude_agent_sdk-24292e?logo=github" alt="GitHub"/></a>
@@ -110,8 +110,8 @@ Phase 4 finalizes the Claude release boundary:
   `ASM.Extensions.ProviderSDK.Claude`; that seam does not move the control
   family into ASM or the shared core
 - the operator publication order places the already-published Execution Plane
-  components first, then `cli_subprocess_core` 0.10.2.
-  `claude_agent_sdk` 0.21.2 and `agent_session_manager` 0.17.7 can follow
+  components first, then `cli_subprocess_core` 0.11.0.
+  `claude_agent_sdk` 0.21.3 and `agent_session_manager` 0.17.11 can follow
   independently
 
 ## Schema Boundary
@@ -183,15 +183,15 @@ actual transport model and injects the Anthropic-compatible Ollama env.
 
 ## Installation
 
-Claude Agent SDK 0.21.2 requires Elixir 1.19 or later and
-`cli_subprocess_core ~> 0.10.2`.
+Claude Agent SDK 0.21.3 requires Elixir 1.19 or later and
+`cli_subprocess_core ~> 0.11.0`.
 
 Add to your `mix.exs`:
 
 ```elixir
 def deps do
   [
-    {:claude_agent_sdk, "~> 0.21.2"}
+    {:claude_agent_sdk, "~> 0.21.3"}
   ]
 end
 ```
@@ -888,3 +888,10 @@ the same session when possible and only replay work when a real continuation han
 ### Pinning Fable versions
 
 Pin `claude-fable-5-2` for Fable 5.2. The previous `claude-fable-5-1` and `claude-fable-5` IDs still select their own versions. Claude Code resolves the floating `fable` alias based on your version and provider. [Claude Code model configuration](https://code.claude.com/docs/en/model-config#work-with-fable)
+
+### Print permission routing
+
+A `can_use_tool` callback uses the stdio control channel. The SDK renders
+`--permission-prompts host` for this route. Named permission tools still use
+`--permission-prompt-tool`. Already allowed tools can skip prompts. See
+[Claude Code permissions](https://code.claude.com/docs/en/permissions).

@@ -1128,6 +1128,9 @@ defmodule ClaudeAgentSDK.Options do
 
   defp add_permission_prompt_tool_args(args, %{permission_prompt_tool: nil}), do: args
 
+  defp add_permission_prompt_tool_args(args, %{permission_prompt_tool: "stdio"}),
+    do: args ++ ["--permission-prompts", "host"]
+
   defp add_permission_prompt_tool_args(args, %{permission_prompt_tool: tool}),
     do: args ++ ["--permission-prompt-tool", tool]
 

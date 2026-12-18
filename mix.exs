@@ -4,7 +4,7 @@ defmodule ClaudeAgentSdk.MixProject do
   use Mix.Project
 
   @app :claude_agent_sdk
-  @version "0.21.2"
+  @version "0.21.3"
   @source_url "https://github.com/nshkrdotcom/claude_agent_sdk"
   @homepage_url "https://hex.pm/packages/claude_agent_sdk"
   @docs_url "https://hexdocs.pm/claude_agent_sdk"
@@ -50,7 +50,7 @@ defmodule ClaudeAgentSdk.MixProject do
     [
       cli_subprocess_core_dep(),
       {:jason, "~> 1.4.5"},
-      {:zoi, "~> 0.19.0 or ~> 0.20.0"},
+      {:zoi, "~> 0.19.0 or ~> 0.20.1"},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
       {:dialyxir, "~> 1.4.9", only: [:dev], runtime: false},
       {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
@@ -60,7 +60,7 @@ defmodule ClaudeAgentSdk.MixProject do
   end
 
   defp cli_subprocess_core_dep do
-    workspace_dep({:cli_subprocess_core, "~> 0.10.2"})
+    workspace_dep({:cli_subprocess_core, "~> 0.11.0"})
   end
 
   defp workspace_dep(committed) do

@@ -45,10 +45,10 @@ defmodule EmailAgent.MixProject do
       claude_agent_sdk_dep(),
 
       # IMAP client - using yustrianthe mail library which has IMAP support
-      {:mail, "~> 0.5.2"},
+      {:mail, "~> 0.5.3"},
 
       # SQLite database
-      {:exqlite, "~> 0.43.0"},
+      {:exqlite, "~> 0.44.0"},
 
       # Environment variable handling
       {:dotenvy, "~> 1.2.1"},
@@ -77,7 +77,7 @@ defmodule EmailAgent.MixProject do
   end
 
   defp claude_agent_sdk_dep do
-    workspace_dep({:claude_agent_sdk, "~> 0.21.2"})
+    workspace_dep({:claude_agent_sdk, "~> 0.21.3"})
   end
 
   defp workspace_dep(committed) do

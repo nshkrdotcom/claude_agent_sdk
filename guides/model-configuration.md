@@ -74,7 +74,7 @@ multi-provider manager — so do not "align" one to the other.
 
 ### Registry ownership and publication
 
-Publish `cli_subprocess_core` 0.10.2 before Claude Agent SDK 0.21.2. Hex
+Publish `cli_subprocess_core` 0.11.0 before Claude Agent SDK 0.21.3. Hex
 consumers use the catalog from the published Core package. Mix Workspace Ops
 and Portfolio Registry manage dependency sources for workspace development.
 

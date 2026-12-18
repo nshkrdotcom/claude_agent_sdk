@@ -16,6 +16,12 @@ defmodule ClaudeAgentSDK.OptionsStreamingTest do
     Options.new(Keyword.merge([model: "sonnet", provider_backend: :anthropic], opts))
   end
 
+  test "stdio permission callbacks route print prompts to the host" do
+    args = Options.to_args(new_options(permission_prompt_tool: "stdio"))
+    assert ["--permission-prompts", "host"] in Enum.chunk_every(args, 2, 1)
+    refute "--permission-prompt-tool" in args
+  end
+
   describe "include_partial_messages field" do
     test "creates options with include_partial_messages set to true" do
       options = new_options(include_partial_messages: true)
