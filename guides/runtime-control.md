@@ -126,3 +126,12 @@ opts = %ClaudeAgentSDK.Options{
   `{:protocol_session_down, reason}`.
 - CLI-declared control errors still come back as provider strings from the
   control protocol.
+
+## Stopping a dedicated run
+
+`ClaudeAgentSDK.Runtime.CLI.start_attempt(options, control)` returns `{:ok, pid, info, handle}` for a dedicated session. To stop and wait, call `CliSubprocessCore.Attempt.close(handle, :user_requested, 6_000)`. Use `CliSubprocessCore.Attempt.await(handle, 6_000)` for a passive wait.
+
+A cancellation acknowledgment records the decision. Check the receipt for
+`:transport_closed` before reusing resources. A wait timeout leaves cleanup
+running. Local transport closure cannot prove descendant exit, remote
+termination or the end of billing.
