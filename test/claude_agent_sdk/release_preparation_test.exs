@@ -41,7 +41,7 @@ defmodule ClaudeAgentSDK.ReleasePreparationTest do
     assert header =~ ~s(src="assets/claude_agent_sdk.svg")
     assert header =~ ~s(width="200")
     assert header =~ ~s(href="https://github.com/nshkrdotcom/claude_agent_sdk")
-    assert header =~ ~s(href="LICENSE")
+    assert header =~ ~s(href="https://github.com/nshkrdotcom/claude_agent_sdk/blob/main/LICENSE")
     assert length(Regex.scan(~r/img\.shields\.io/, header)) == 2
   end
 end

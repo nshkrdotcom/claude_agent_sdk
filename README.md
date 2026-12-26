@@ -1,6 +1,11 @@
-<div align="center">
-  <img src="assets/claude_agent_sdk.svg" alt="Claude Agent SDK Logo" width="200"/>
-</div>
+<p align="center">
+  <img src="assets/claude_agent_sdk.svg" alt="Claude Agent SDK for Elixir" width="200" height="200">
+</p>
+
+<p align="center">
+  <a href="https://github.com/nshkrdotcom/claude_agent_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fclaude__agent__sdk-24292e?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/nshkrdotcom/claude_agent_sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+</p>
 
 # Claude Agent SDK for Elixir
 
@@ -9,11 +14,6 @@ Current version **0.21.4**.
 Use `claude-opus-5-6` or `claude-sonnet-5-6` to pin Claude 5.6.
 The default `sonnet` alias follows your Claude Code version and provider.
 See [model configuration](guides/model-configuration.md) for effort levels.
-
-<p align="center">
-  <a href="https://github.com/nshkrdotcom/claude_agent_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fclaude_agent_sdk-24292e?logo=github" alt="GitHub"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"/></a>
-</p>
 
 An Elixir SDK aiming for high parity with the official [claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python) while treating the [Claude Code CLI](https://code.claude.com/docs/en/cli-reference) as the authoritative runtime contract. Build AI-powered applications with Claude using a production-ready interface for the Claude Code CLI, featuring streaming responses, lifecycle hooks, permission controls, and in-process tool execution via MCP.
 
@@ -27,8 +27,6 @@ An Elixir SDK aiming for high parity with the official [claude-agent-sdk-python]
 - `guides/model-configuration.md` - Claude model selection and effort controls
 - `guides/agents.md` - agent and orchestration patterns
 - `guides/testing.md` - local validation workflow
-- `guides/provider_behavior_manifest.md` - evidence for Claude-native feature
-  translation
 
 ---
 
@@ -95,26 +93,6 @@ mix run examples/promotion_path/sdk_direct_claude.exs \
   --model haiku \
   --prompt "Reply with exactly: claude sdk direct ok"
 ```
-
-Provider-native feature evidence is tracked in
-`guides/provider_behavior_manifest.md`. Add or update that manifest before
-translating any new Claude-specific CLI flag, control-client behavior, hook,
-MCP, permission, or settings feature.
-
-## Packaging Boundary
-
-Phase 4 finalizes the Claude release boundary:
-
-- `cli_subprocess_core` remains the required lower dependency for the common
-  Claude query and streaming lane
-- `claude_agent_sdk` remains the source of truth for Claude-native control
-  features such as hooks, permission callbacks, SDK MCP routing, and control
-  protocol state
-- ASM may bridge into that richer family only through
-  `ASM.Extensions.ProviderSDK.Claude`; that seam does not move the control
-  family into ASM or the shared core
-- release Execution Plane first, then `cli_subprocess_core` 0.12.0,
-  `claude_agent_sdk` 0.21.4 and `agent_session_manager` 0.18.0
 
 ## Schema Boundary
 
@@ -818,7 +796,6 @@ cd examples/email_agent && mix deps.get && mix email.assistant "find emails from
 | [Runtime Control](guides/runtime-control.md) | SDK-local runtime control features |
 | [Testing](guides/testing.md) | Mock system and testing patterns |
 | [Error Handling](guides/error-handling.md) | Error types and recovery |
-| [Provider Behavior Manifest](guides/provider_behavior_manifest.md) | Evidence for Claude-native feature translation |
 
 ## Upgrading
 
@@ -860,16 +837,6 @@ forward-compatible without weakening the core streaming contract.
 
 ---
 
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
-
----
-
-<div align="center">
-  <sub>Built with Elixir and Claude</sub>
-</div>
-
 ## Model Selection Contract
 
 `claude_agent_sdk` no longer owns active model-selection policy. Model catalog visibility, defaulting, validation, and failure semantics are owned by `cli_subprocess_core` through `CliSubprocessCore.ModelRegistry.resolve/3`, `CliSubprocessCore.ModelRegistry.validate/2`, and `CliSubprocessCore.ModelRegistry.default_model/2`.
@@ -897,3 +864,7 @@ A `can_use_tool` callback uses the stdio control channel. The SDK renders
 `--permission-prompts host` for this route. Named permission tools still use
 `--permission-prompt-tool`. Already allowed tools can skip prompts. See
 [Claude Code permissions](https://code.claude.com/docs/en/permissions).
+
+## License
+
+Licensed under the [MIT License](LICENSE).

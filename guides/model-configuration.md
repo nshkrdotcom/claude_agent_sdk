@@ -72,16 +72,12 @@ default** (`allow_unknown_model: false` — unknown ids are rejected unless a
 caller opts in). The asymmetry is intentional — ASM is a governed
 multi-provider manager — so do not "align" one to the other.
 
-### Registry ownership and publication
+### Model catalog
 
-Publish `cli_subprocess_core` 0.12.0 before Claude Agent SDK 0.21.4. Hex
-consumers use the catalog from the published Core package. A development checkout uses the sibling `../cli_subprocess_core` when
-present. Managed workspaces can select sources through Mix Workspace Ops.
-Hex builds and publication use the Hex requirement.
+Claude Agent SDK 0.21.4 uses the catalog in `cli_subprocess_core ~> 0.12.0`.
 
 Restricted Mythos aliases such as `mythos-5.2` resolve to
 `claude-mythos-5-2`. Account and provider eligibility govern actual access.
-Verification for this release used official documentation and offline tests.
 
 `ClaudeAgentSDK.Model.short_forms/0`, `full_ids/0`, and `list_models/0` expose
 only public catalog entries. Core-owned private entries can still be validated

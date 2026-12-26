@@ -137,7 +137,6 @@ defmodule ClaudeAgentSdk.MixProject do
         {"guides/error-handling.md", title: "Error Handling"},
         {"guides/atom-safety.md", title: "Atom Safety"},
         {"guides/env-and-secrets.md", title: "Environment & Secrets"},
-        {"guides/provider_behavior_manifest.md", title: "Provider Behavior Manifest"},
         {"guides/migrating-to-0.20.md", title: "Migrating to 0.20"},
         {"guides/examples.md", title: "Examples", filename: "examples"},
         {"guides/mix-task-chat-example.md",
@@ -190,7 +189,6 @@ defmodule ClaudeAgentSdk.MixProject do
           "guides/email-agent-example.md"
         ],
         Reference: [
-          "guides/provider_behavior_manifest.md",
           "guides/migrating-to-0.20.md",
           "CHANGELOG.md",
           "LICENSE"
