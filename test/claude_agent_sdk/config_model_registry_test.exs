@@ -29,7 +29,8 @@ defmodule ClaudeAgentSDK.Config.ModelRegistryTest do
     end
 
     test "exposes current pinned IDs" do
-      for id <- ~w(claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5 claude-fable-5-2) do
+      for id <-
+            ~w(claude-opus-5-6 claude-sonnet-5-6 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5 claude-fable-5-2) do
         assert id in Model.full_ids()
       end
     end

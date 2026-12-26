@@ -4,7 +4,11 @@
 
 # Claude Agent SDK for Elixir
 
-Current version **0.21.3**.
+Current version **0.21.4**.
+
+Use `claude-opus-5-6` or `claude-sonnet-5-6` to pin Claude 5.6.
+The default `sonnet` alias follows your Claude Code version and provider.
+See [model configuration](guides/model-configuration.md) for effort levels.
 
 <p align="center">
   <a href="https://github.com/nshkrdotcom/claude_agent_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fclaude_agent_sdk-24292e?logo=github" alt="GitHub"/></a>
@@ -109,10 +113,8 @@ Phase 4 finalizes the Claude release boundary:
 - ASM may bridge into that richer family only through
   `ASM.Extensions.ProviderSDK.Claude`; that seam does not move the control
   family into ASM or the shared core
-- the operator publication order places the already-published Execution Plane
-  components first, then `cli_subprocess_core` 0.11.0.
-  `claude_agent_sdk` 0.21.3 and `agent_session_manager` 0.17.11 can follow
-  independently
+- release Execution Plane first, then `cli_subprocess_core` 0.12.0,
+  `claude_agent_sdk` 0.21.4 and `agent_session_manager` 0.18.0
 
 ## Schema Boundary
 
@@ -183,15 +185,15 @@ actual transport model and injects the Anthropic-compatible Ollama env.
 
 ## Installation
 
-Claude Agent SDK 0.21.3 requires Elixir 1.19 or later and
-`cli_subprocess_core ~> 0.11.0`.
+Claude Agent SDK 0.21.4 requires Elixir 1.19 or later and
+`cli_subprocess_core ~> 0.12.0`.
 
 Add to your `mix.exs`:
 
 ```elixir
 def deps do
   [
-    {:claude_agent_sdk, "~> 0.21.3"}
+    {:claude_agent_sdk, "~> 0.21.4"}
   ]
 end
 ```
@@ -840,7 +842,7 @@ For breaking changes and migration notes, see `CHANGELOG.md`.
 
 **0.10.0 fix (resume turn persistence):**
 - `resume/3` no longer uses `--print --resume` (one-shot mode that dropped intermediate turns). It now uses `--resume` with `--input-format stream-json`, preserving the full conversation history across resume calls.
-- Core owns the model catalog. The SDK defaults to `sonnet`. Native aliases follow the installed Claude Code version and provider. Use Claude Code 2.1.321 or newer for the current model lineup. An unregistered model ID passes through to `--model` unless `allow_unknown_model: false`.
+- Core owns the model catalog. The SDK defaults to `sonnet`. Native aliases follow the installed Claude Code version and provider. Use Claude Code 2.1.354 or newer for the current model lineup. An unregistered model ID passes through to `--model` unless `allow_unknown_model: false`.
 
 **0.9.0 breaking change (streaming):**
 - Stream event wrappers now require `uuid` and `session_id`. Missing keys raise and terminate the streaming client.

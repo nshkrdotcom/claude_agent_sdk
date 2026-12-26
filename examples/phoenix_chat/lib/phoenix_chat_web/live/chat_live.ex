@@ -63,8 +63,8 @@ defmodule PhoenixChatWeb.ChatLive do
             <span>New Chat</span>
           </button>
         </div>
-        
-    <!-- Chat list -->
+
+        <!-- Chat list -->
         <div class="flex-1 overflow-y-auto">
           <%= if @chats == [] do %>
             <div class="p-4 text-center text-gray-500">
@@ -97,16 +97,16 @@ defmodule PhoenixChatWeb.ChatLive do
             </div>
           <% end %>
         </div>
-        
-    <!-- Footer -->
+
+        <!-- Footer -->
         <div class="p-4 border-t border-gray-700">
           <p class="text-xs text-gray-500 text-center">
             Phoenix Chat - Claude Agent SDK Demo
           </p>
         </div>
       </div>
-      
-    <!-- Main chat area -->
+
+      <!-- Main chat area -->
       <%= if @selected_chat_id do %>
         <div data-role="chat-window" class="flex-1 flex flex-col bg-white">
           <!-- Header -->
@@ -120,8 +120,8 @@ defmodule PhoenixChatWeb.ChatLive do
               <% end %>
             </div>
           </div>
-          
-    <!-- Messages -->
+
+          <!-- Messages -->
           <div
             id="messages-container"
             phx-hook="ScrollToBottom"
@@ -146,8 +146,8 @@ defmodule PhoenixChatWeb.ChatLive do
               <% end %>
             <% end %>
           </div>
-          
-    <!-- Input -->
+
+          <!-- Input -->
           <div class="p-4 border-t border-gray-200">
             <form phx-submit="send_message" class="flex gap-2">
               <input

@@ -4,7 +4,7 @@ defmodule ClaudeAgentSdk.MixProject do
   use Mix.Project
 
   @app :claude_agent_sdk
-  @version "0.21.3"
+  @version "0.21.4"
   @source_url "https://github.com/nshkrdotcom/claude_agent_sdk"
   @homepage_url "https://hex.pm/packages/claude_agent_sdk"
   @docs_url "https://hexdocs.pm/claude_agent_sdk"
@@ -60,13 +60,24 @@ defmodule ClaudeAgentSdk.MixProject do
   end
 
   defp cli_subprocess_core_dep do
-    workspace_dep({:cli_subprocess_core, "~> 0.11.0"})
+    workspace_dep({:cli_subprocess_core, "~> 0.12.0"})
   end
 
   defp workspace_dep(committed) do
-    if function_exported?(MixWorkspaceOpsBootstrap, :dep, 2),
-      do: apply(MixWorkspaceOpsBootstrap, :dep, [committed, __DIR__]),
-      else: committed
+    cond do
+      Enum.any?(System.argv(), &(&1 in ["hex.build", "hex.publish"])) ->
+        committed
+
+      function_exported?(MixWorkspaceOpsBootstrap, :dep, 2) ->
+        apply(MixWorkspaceOpsBootstrap, :dep, [committed, __DIR__])
+
+      "deps" not in Path.split(__DIR__) and
+          File.exists?(Path.expand("../cli_subprocess_core/mix.exs", __DIR__)) ->
+        {:cli_subprocess_core, path: "../cli_subprocess_core", override: true}
+
+      true ->
+        committed
+    end
   end
 
   defp package do

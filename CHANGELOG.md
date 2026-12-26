@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.21.4] - 2026-12-25
+
+- Require `cli_subprocess_core ~> 0.12.0` for Claude Opus 5.6 and Sonnet 5.6.
+  Strict selection accepts both pinned IDs and all five effort levels.
+  Older pinned models and the default `sonnet` alias remain available.
+- Use the local Core checkout when available during development. Hex builds
+  retain published dependency requirements. Refresh the SDK and example locks.
+- Keep the email example tests in storage-only mode even with IMAP credentials.
+
 ## [0.21.3] - 2026-12-18
 
 - Refresh the shared CLI catalog and dependencies. Route stdio permission prompts to the CLI host.
@@ -1819,6 +1828,8 @@ Five complete, working examples in `examples/hooks/`:
 - Configurable timeouts and options
 - Full compatibility with Claude Code CLI features
 
+[0.21.4]: https://github.com/nshkrdotcom/claude_agent_sdk/compare/v0.21.3...v0.21.4
+[0.21.3]: https://github.com/nshkrdotcom/claude_agent_sdk/compare/v0.21.2...v0.21.3
 [0.21.2]: https://github.com/nshkrdotcom/claude_agent_sdk/compare/v0.21.1...v0.21.2
 [0.21.1]: https://github.com/nshkrdotcom/claude_agent_sdk/compare/v0.21.0...v0.21.1
 [0.21.0]: https://github.com/nshkrdotcom/claude_agent_sdk/compare/v0.20.0...v0.21.0

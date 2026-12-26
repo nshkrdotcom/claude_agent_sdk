@@ -23,7 +23,6 @@ defmodule PhoenixChatWeb.ChatChannel do
   """
   use Phoenix.Channel
 
-
   alias PhoenixChat.{ChatStore, ChatSession, SessionRegistry}
 
   @impl true

@@ -4,7 +4,7 @@
 # Usage: mix run examples/model_selection_live.exs
 #
 # Demonstrates:
-#   - The current model aliases (sonnet -> Sonnet 5.5, opus -> Opus 5.5,
+#   - The current model aliases (sonnet -> Sonnet 5.6, opus -> Opus 5.6,
 #     fable -> Fable 5.2, haiku -> Haiku 5.5) and the CLI args each produces
 #   - :low effort on current models and legacy Haiku gating
 #   - Using a model NOT in the registry: it passes through to --model verbatim
@@ -47,7 +47,7 @@ defmodule ModelSelectionLive do
   defp show_effort_gating do
     IO.puts("\n:low effort across current and legacy models:")
 
-    for model <- ["sonnet", "fable", "haiku", "claude-haiku-4-5"] do
+    for model <- ~w(sonnet claude-sonnet-5-6 claude-opus-5-6 fable haiku claude-haiku-4-5) do
       args = Options.new(model: model, effort: :low, max_turns: 1) |> Options.to_args()
       emitted = if "--effort" in args, do: "--effort low", else: "(dropped)"
       IO.puts("  #{String.pad_trailing(model, 18)} -> #{emitted}")
@@ -77,7 +77,12 @@ defmodule ModelSelectionLive do
     IO.puts("\nLive query (Haiku 5.5):")
 
     options =
-      Options.new(model: "claude-haiku-5-5", effort: :low, max_turns: 1, setting_sources: ["user"])
+      Options.new(
+        model: "claude-haiku-5-5",
+        effort: :low,
+        max_turns: 1,
+        setting_sources: ["user"]
+      )
       |> Support.with_execution_surface()
 
     response =

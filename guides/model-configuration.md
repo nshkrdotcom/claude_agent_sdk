@@ -29,14 +29,14 @@ The default backend is the normal Claude catalog path.
 
 | Claude Code alias | Current pinned ID |
 |-------------------|-------------------|
-| `sonnet` (SDK default) | `claude-sonnet-5-5` |
-| `opus` | `claude-opus-5-5` |
+| `sonnet` (SDK default) | `claude-sonnet-5-6` |
+| `opus` | `claude-opus-5-6` |
 | `haiku` | `claude-haiku-5-5` |
 | `fable` | `claude-fable-5-2` |
 
 Claude Code resolves its aliases based on the installed version and provider.
 The `sonnet[1m]` and `opus[1m]` compatibility choices remain available. Explicit
-older model IDs select their own versions. Use Claude Code 2.1.321 or newer
+older model IDs select their own versions. Use Claude Code 2.1.354 or newer
 for this lineup. Older clients can resolve the aliases to earlier models.
 [Claude Code model configuration](https://code.claude.com/docs/en/model-config#version-history)
 
@@ -74,9 +74,10 @@ multi-provider manager — so do not "align" one to the other.
 
 ### Registry ownership and publication
 
-Publish `cli_subprocess_core` 0.11.0 before Claude Agent SDK 0.21.3. Hex
-consumers use the catalog from the published Core package. Mix Workspace Ops
-and Portfolio Registry manage dependency sources for workspace development.
+Publish `cli_subprocess_core` 0.12.0 before Claude Agent SDK 0.21.4. Hex
+consumers use the catalog from the published Core package. A development checkout uses the sibling `../cli_subprocess_core` when
+present. Managed workspaces can select sources through Mix Workspace Ops.
+Hex builds and publication use the Hex requirement.
 
 Restricted Mythos aliases such as `mythos-5.2` resolve to
 `claude-mythos-5-2`. Account and provider eligibility govern actual access.
@@ -172,9 +173,9 @@ outside the materialized authority contract.
 
 ## Effort Gating
 
-Current Sonnet 5.5, Opus 5.5, Haiku 5.5 and Fable 5.2 support `:low`,
+Current Sonnet 5.6, Opus 5.6, Haiku 5.5 and Fable 5.2 support `:low`,
 `:medium`, `:high`, `:xhigh` and `:max`. Claude Code defaults these models
-to medium. The Messages API defaults Sonnet 5.5 and Fable 5.2 to high.
+to medium. Thinking is always enabled on 5.6. Use low effort to reduce reasoning work.
 
 When `effort` is omitted, the SDK leaves the flag unset and Claude Code
 applies its settings and defaults. For a known model with an unsupported

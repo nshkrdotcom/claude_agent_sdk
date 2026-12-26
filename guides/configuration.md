@@ -319,8 +319,8 @@ Claude-native `--effort`.
 
 | Shorthand | Current model | Pinned ID |
 |-----------|---------------|-----------|
-| `"sonnet"` | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
-| `"opus"` | Claude Opus 5.5 | `claude-opus-5-5` |
+| `"sonnet"` | Claude Sonnet 5.6 | `claude-sonnet-5-6` |
+| `"opus"` | Claude Opus 5.6 | `claude-opus-5-6` |
 | `"haiku"` | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | `"fable"` | Claude Fable 5.2 | `claude-fable-5-2` |
 
@@ -334,7 +334,7 @@ the model behind an alias based on the installed version and provider.
 options = %Options{model: "sonnet"}
 
 # Using full model name (see Model Configuration guide for all valid IDs)
-options = %Options{model: "claude-sonnet-5-5"}
+options = %Options{model: "claude-sonnet-5-6"}
 
 # With fallback model
 options = %Options{

@@ -11,6 +11,16 @@ defmodule ClaudeAgentSDK.Options.EffortTest do
   end
 
   describe "effort option" do
+    test "strict Claude 5.6 selections preserve the model and each effort in CLI arguments" do
+      for id <- ~w(claude-opus-5-6 claude-sonnet-5-6),
+          effort <- [:low, :medium, :high, :xhigh, :max] do
+        opts = new_options(model: id, effort: effort, allow_unknown_model: false)
+        pairs = Enum.chunk_every(Options.to_args(opts), 2, 1, :discard)
+        assert ["--model", id] in pairs
+        assert ["--effort", Atom.to_string(effort)] in pairs
+      end
+    end
+
     test "defaults to nil" do
       opts = new_options([])
       assert opts.effort == nil

@@ -5,6 +5,7 @@ defmodule ClaudeAgentSDK.DependencyBoundaryTest do
 
   @forbidden_deps [
     :agent_session_manager,
+    :grok_cli_sdk,
     :gemini_cli_sdk,
     :codex_sdk,
     :amp_sdk,
@@ -15,17 +16,25 @@ defmodule ClaudeAgentSDK.DependencyBoundaryTest do
     assert_forbidden_deps_absent(Mix.Project.config()[:deps], @forbidden_deps)
   end
 
-  test "release metadata targets 0.21.3 and requires Elixir 1.19" do
+  test "release metadata targets 0.21.4 and requires Elixir 1.19" do
     project = Mix.Project.config()
 
-    assert project[:version] == "0.21.3"
+    assert project[:version] == "0.21.4"
     assert project[:elixir] == "~> 1.19"
   end
 
-  test "publish mode requires Core 0.11.0 from Hex" do
-    mix_source = File.read!(Path.join(@repo_root, "mix.exs"))
+  test "publish mode requires Core 0.12.0 from Hex" do
+    code = """
+    Mix.start()
+    Mix.Project.in_project(:claude_agent_sdk, ".", fn _ ->
+      {:cli_subprocess_core, "~> 0.12.0"} =
+        List.keyfind(Mix.Project.config()[:deps], :cli_subprocess_core, 0)
+    end)
+    """
 
-    assert mix_source =~ ~s|workspace_dep({:cli_subprocess_core, "~> 0.11.0"})|
+    for task <- ["hex.build", "hex.publish"] do
+      assert {_, 0} = System.cmd("elixir", ["-e", code, task], cd: @repo_root)
+    end
   end
 
   test "public SDK source does not expose raw Execution Plane structs" do

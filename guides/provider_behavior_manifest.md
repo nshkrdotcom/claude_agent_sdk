@@ -33,3 +33,14 @@ behavior remain unverified.
 [Claude Code model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level) ·
 [Claude Code CLI flags](https://code.claude.com/docs/en/cli-reference) ·
 [Claude Platform model details](https://platform.claude.com/docs/en/models/overview)
+
+## Claude 5.6 model identifiers (2026-12-25)
+
+[Claude Code 2.1.354](https://code.claude.com/docs/en/changelog#2-1-354)
+introduced `claude-opus-5-6` and `claude-sonnet-5-6`. See the
+[December 21 system card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card)
+and [effort reference](https://platform.claude.com/docs/en/build-with-claude/effort).
+Core 0.12.0 supplies both entries. Offline tests in
+`config_model_registry_test.exs` and `options_effort_test.exs` verify public
+visibility, strict selection and the five explicit effort levels.
+Claude Code resolves aliases at runtime. No authenticated Claude run was performed.
