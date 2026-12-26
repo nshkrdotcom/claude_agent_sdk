@@ -9,7 +9,7 @@
 
 # Claude Agent SDK for Elixir
 
-Current version **0.21.4**.
+Current version **0.22.0**.
 
 Use `claude-opus-5-6` or `claude-sonnet-5-6` to pin Claude 5.6.
 The default `sonnet` alias follows your Claude Code version and provider.
@@ -163,15 +163,15 @@ actual transport model and injects the Anthropic-compatible Ollama env.
 
 ## Installation
 
-Claude Agent SDK 0.21.4 requires Elixir 1.19 or later and
-`cli_subprocess_core ~> 0.12.0`.
+Claude Agent SDK 0.22.0 requires Elixir 1.19 or later and
+`cli_subprocess_core ~> 0.13.0`.
 
 Add to your `mix.exs`:
 
 ```elixir
 def deps do
   [
-    {:claude_agent_sdk, "~> 0.21.4"}
+    {:claude_agent_sdk, "~> 0.22.0"}
   ]
 end
 ```
@@ -864,6 +864,10 @@ A `can_use_tool` callback uses the stdio control channel. The SDK renders
 `--permission-prompts host` for this route. Named permission tools still use
 `--permission-prompt-tool`. Already allowed tools can skip prompts. See
 [Claude Code permissions](https://code.claude.com/docs/en/permissions).
+
+## Observing cleanup
+
+Use `ClaudeAgentSDK.Runtime.CLI.start_attempt/2` to receive a dedicated session and a cleanup handle. A cancellation acknowledgment records a decision. A clean receipt confirms closure of the dedicated transport only. It cannot certify descendant or remote provider termination. Await the handle within 30 seconds of settlement.
 
 ## License
 

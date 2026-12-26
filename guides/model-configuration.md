@@ -74,7 +74,7 @@ multi-provider manager — so do not "align" one to the other.
 
 ### Model catalog
 
-Claude Agent SDK 0.21.4 uses the catalog in `cli_subprocess_core ~> 0.12.0`.
+Claude Agent SDK 0.22.0 uses the catalog in `cli_subprocess_core ~> 0.13.0`.
 
 Restricted Mythos aliases such as `mythos-5.2` resolve to
 `claude-mythos-5-2`. Account and provider eligibility govern actual access.

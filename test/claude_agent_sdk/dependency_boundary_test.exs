@@ -16,18 +16,18 @@ defmodule ClaudeAgentSDK.DependencyBoundaryTest do
     assert_forbidden_deps_absent(Mix.Project.config()[:deps], @forbidden_deps)
   end
 
-  test "release metadata targets 0.21.4 and requires Elixir 1.19" do
+  test "release metadata targets 0.22.0 and requires Elixir 1.19" do
     project = Mix.Project.config()
 
-    assert project[:version] == "0.21.4"
+    assert project[:version] == "0.22.0"
     assert project[:elixir] == "~> 1.19"
   end
 
-  test "publish mode requires Core 0.12.0 from Hex" do
+  test "publish mode requires Core 0.13.0 from Hex" do
     code = """
     Mix.start()
     Mix.Project.in_project(:claude_agent_sdk, ".", fn _ ->
-      {:cli_subprocess_core, "~> 0.12.0"} =
+      {:cli_subprocess_core, "~> 0.13.0"} =
         List.keyfind(Mix.Project.config()[:deps], :cli_subprocess_core, 0)
     end)
     """

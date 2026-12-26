@@ -75,7 +75,8 @@ defmodule ClaudeAgentSDK.Runtime.CLI do
   end
 
   @type start_option ::
-          {:options, Options.t()}
+          {:attempt, struct() | nil}
+          | {:options, Options.t()}
           | {:execution_surface, CliSubprocessCore.ExecutionSurface.t() | map() | keyword()}
           | {:subscriber, pid() | {pid(), reference() | :legacy}}
           | {:metadata, map()}
@@ -85,6 +86,10 @@ defmodule ClaudeAgentSDK.Runtime.CLI do
           | {:headless_timeout_ms, pos_integer() | :infinity}
           | {:max_buffer_size, pos_integer()}
           | {:max_stderr_buffer_size, pos_integer()}
+
+  @doc "Start a dedicated CLI session with a separately awaitable cleanup handle."
+  def start_attempt(opts, control \\ []),
+    do: CliSubprocessCore.Attempt.start(__MODULE__, opts, control)
 
   @spec start_session([start_option()]) ::
           {:ok, pid(), %{info: map(), projection_state: ProjectionState.t()}}
@@ -110,6 +115,8 @@ defmodule ClaudeAgentSDK.Runtime.CLI do
           :max_stderr_buffer_size
         ])
       )
+
+    session_opts = Keyword.merge(session_opts, Keyword.take(opts, [:attempt]))
 
     case start_core_session(session_opts) do
       {:ok, session, info} ->

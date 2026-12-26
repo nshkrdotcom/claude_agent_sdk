@@ -31,7 +31,7 @@ defmodule SkillInvocation.MixProject do
   end
 
   defp claude_agent_sdk_dep do
-    workspace_dep({:claude_agent_sdk, "~> 0.21.4"})
+    workspace_dep({:claude_agent_sdk, "~> 0.22.0"})
   end
 
   defp workspace_dep(committed) do

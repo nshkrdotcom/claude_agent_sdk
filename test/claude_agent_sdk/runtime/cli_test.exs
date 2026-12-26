@@ -17,6 +17,27 @@ defmodule ClaudeAgentSDK.Runtime.CLITest do
     path
   end
 
+  @tag :tmp_dir
+  test "a dedicated runtime attempt observes cancellation separately from close", %{tmp_dir: dir} do
+    path = Path.join(dir, "fixture")
+    on_exit(fn -> File.rm(path) end)
+    File.write!(path, "#!/bin/sh\nexec sleep 30\n")
+    File.chmod!(path, 0o755)
+
+    assert {:ok, session, info, h} =
+             CLI.start_attempt(
+               options: %Options{executable: path},
+               subscriber: {self(), make_ref()}
+             )
+
+    refute Map.has_key?(info, :attempt)
+
+    assert {:ok, %{decision: :cancelled, cleanup: %{status: :clean}}} =
+             CliSubprocessCore.Attempt.close(h)
+
+    assert :ok = CLI.close(session)
+  end
+
   describe "start_session/1" do
     test "builds a core session with Claude-compatible streaming invocation and env" do
       dir =

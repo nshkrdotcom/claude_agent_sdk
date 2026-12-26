@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.22.0] - 2026-12-25
+
+### Added
+
+- Use `Runtime.CLI.start_attempt/2` to receive a dedicated session and a cleanup handle.
+
 ## [0.21.4] - 2026-12-25
 
 - Require `cli_subprocess_core ~> 0.12.0` for Claude Opus 5.6 and Sonnet 5.6.
@@ -1827,6 +1833,7 @@ Five complete, working examples in `examples/hooks/`:
 - Configurable timeouts and options
 - Full compatibility with Claude Code CLI features
 
+[0.22.0]: https://github.com/nshkrdotcom/claude_agent_sdk/compare/v0.21.4...v0.22.0
 [0.21.4]: https://github.com/nshkrdotcom/claude_agent_sdk/compare/v0.21.3...v0.21.4
 [0.21.3]: https://github.com/nshkrdotcom/claude_agent_sdk/compare/v0.21.2...v0.21.3
 [0.21.2]: https://github.com/nshkrdotcom/claude_agent_sdk/compare/v0.21.1...v0.21.2
